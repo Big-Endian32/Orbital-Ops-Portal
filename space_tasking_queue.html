@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-page-key="space_tasking_queue">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Queue • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="space_tasking_queue">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-12">
+    <h2>Space Ops • Tasking Queue</h2>
+    <p>Review submitted tasking requests. Use this page for recon: which fields are rendered, and how?</p>
+
+    <table class="table" style="margin-top:10px" aria-label="Tasking queue">
+      <thead>
+        <tr>
+          <th>ID</th><th>Asset</th><th>Window</th><th>Priority</th><th>Created By</th><th>Created</th><th></th>
+        </tr>
+      </thead>
+      <tbody id="taskingTableBody"></tbody>
+    </table>
+
+    <div id="queueOut" style="margin-top:12px"></div>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

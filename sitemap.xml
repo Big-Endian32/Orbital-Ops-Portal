@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>index.html</loc></url>
+  <url><loc>login.html</loc></url>
+  <url><loc>space_tasking_new.html</loc></url>
+  <url><loc>space_tasking_queue.html</loc></url>
+  <url><loc>space_passes.html</loc></url>
+  <url><loc>cyber_diag.html</loc></url>
+  <url><loc>cyber_download.html</loc></url>
+  <url><loc>intel_search.html</loc></url>
+  <url><loc>intel_render.html</loc></url>
+  <url><loc>logistics_requisition.html</loc></url>
+  <url><loc>logistics_workorder.html</loc></url>
+  <url><loc>status.html</loc></url>
+</urlset>

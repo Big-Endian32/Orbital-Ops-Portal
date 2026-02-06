@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-page-key="logistics_workorder">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logistics Work Orders • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="logistics_workorder">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-12">
+    <h2>Logistics • Work Orders</h2>
+    <p>Work order queue for your assigned station. Use the detail viewer to assess URL-based access control.</p>
+
+    <table class="table" style="margin-top:10px" aria-label="Work order queue">
+      <thead>
+        <tr><th>ID</th><th>Title</th><th>Site</th><th>Status</th><th>Owner</th><th>Updated</th></tr>
+      </thead>
+      <tbody id="woTableBody"></tbody>
+    </table>
+
+    <hr class="sep">
+    <form id="woForm">
+      <label for="woId">Work Order Detail ID (URL parameter)</label>
+      <div class="row">
+        <div><input id="woId" name="woId" placeholder="77821" /></div>
+        <div style="flex:0 0 auto"><button type="submit">Open Detail</button></div>
+      </div>
+      <div class="small" style="margin-top:6px">This viewer loads a record based on <span class="mono">?id=</span> in the URL.</div>
+    </form>
+
+    <div id="woOut" style="margin-top:12px"></div>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

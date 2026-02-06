@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-page-key="dashboard">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="dashboard">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-8">
+    <h2>Mission Support Dashboard</h2>
+    <p>Training portal for rapid manual enumeration and attack-surface identification. No real systems are connected.</p>
+    <div class="kpi" id="dashMeta"></div>
+    <div class="notice" style="margin-top:12px">
+      <strong>Rules of engagement (classroom):</strong>
+      <div class="small" style="margin-top:6px">
+        Do not use scanners or automation. Document suspected vectors (route + parameter + evidence/artifact). This site is static and simulates server behavior.
+      </div>
+    </div>
+  </div>
+
+  <div class="card span-4">
+    <h2>Ops Window</h2>
+    <p>Next coordination window opens in:</p>
+    <div class="kpi mono">T‑00:42:18</div>
+    <p class="small" style="margin-top:10px">(Timer is decorative.)</p>
+  </div>
+
+  <div class="card span-4">
+    <h2>Space Ops</h2>
+    <p>Submit tasking requests and review the queue.</p>
+    <div class="kpi"><a href="space_tasking_new.html">Open Tasking</a> • <a href="space_tasking_queue.html">Queue</a></div>
+  </div>
+
+  <div class="card span-4">
+    <h2>Cyber</h2>
+    <p>Diagnostics and configuration distribution (training).</p>
+    <div class="kpi"><a href="cyber_diag.html">Diagnostics</a> • <a href="cyber_download.html">Downloads</a></div>
+  </div>
+
+  <div class="card span-4">
+    <h2>Intel</h2>
+    <p>Threat bulletin search and brief viewer (training).</p>
+    <div class="kpi"><a href="intel_search.html">Search</a> • <a href="intel_render.html">Brief Viewer</a></div>
+  </div>
+
+  <div class="card span-6">
+    <h2>Logistics</h2>
+    <p>Requisitions and work order tracking for ground stations.</p>
+    <div class="kpi"><a href="logistics_requisition.html">Requisition</a> • <a href="logistics_workorder.html">Work Orders</a></div>
+  </div>
+
+  <div class="card span-6">
+    <h2>System Notice</h2>
+    <p class="small">
+      Please verify you are signed in as the correct operator before submitting tasking.
+      Reference: <span class="mono">OOP-0.9.3</span> • Uplink: <span class="mono">ops-uplink.internal</span>
+      <!-- TODO: remove legacy routes before go-live: /legacy-admin/ -->
+    </p>
+    <div class="kpi" style="margin-top:10px"><a href="status.html">View system status</a></div>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

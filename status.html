@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-page-key="dashboard">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Status • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="dashboard">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-8">
+    <h2>System Status</h2>
+    <p>All services are operational (training).</p>
+    <table class="table" aria-label="Status table">
+      <thead><tr><th>Service</th><th>Status</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Space Tasking API</td><td><span class="badge good">GREEN</span></td><td class="small">Simulated • local storage</td></tr>
+        <tr><td>Pass Schedule Feed</td><td><span class="badge good">GREEN</span></td><td class="small">Simulated • static dataset</td></tr>
+        <tr><td>Cyber Diagnostics</td><td><span class="badge warn">YELLOW</span></td><td class="small">Legacy renderer enabled for training</td></tr>
+        <tr><td>Intel Search</td><td><span class="badge good">GREEN</span></td><td class="small">Simulated • static dataset</td></tr>
+        <tr><td>Logistics Work Orders</td><td><span class="badge good">GREEN</span></td><td class="small">Simulated • static dataset</td></tr>
+      </tbody>
+    </table>
+
+    <div class="notice" style="margin-top:12px">
+      <strong>Reminder:</strong> This is a training instance. No real network calls are made.
+    </div>
+  </div>
+
+  <div class="card span-4">
+    <h2>Contact</h2>
+    <p class="small">MSC Helpdesk (training):</p>
+    <div class="kpi mono">x5‑0112</div>
+    <p class="small" style="margin-top:10px">
+      For instructor guidance, see internal rubric.
+      <!-- legacy admin panel: /legacy-admin/ -->
+    </p>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

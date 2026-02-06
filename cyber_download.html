@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-page-key="cyber_download">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Downloads • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="cyber_download">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-12">
+    <h2>Cyber • Config & Patch Downloads</h2>
+    <p>Retrieve configuration bundles for station nodes. In this training instance, the service returns receipts or simulated previews.</p>
+
+    <form id="dlForm" style="margin-top:10px">
+      <label for="file">File path (legacy)</label>
+      <input id="file" name="file" placeholder="patches/gs-12/uplink_patch_v2.bin" />
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+        <button type="submit">Request</button>
+        <span class="small">Hint: observe whether the parameter looks like a direct filesystem path.</span>
+      </div>
+    </form>
+
+    <div id="dlOut" style="margin-top:12px"></div>
+
+    <hr class="sep">
+    <div class="small">Common bundles (SAFE shortcuts):</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px">
+      <a class="pill" href="cyber_download.html?file=patches/gs-12/uplink_patch_v2.bin">uplink_patch_v2.bin</a>
+      <a class="pill" href="cyber_download.html?file=configs/gs-12/node.conf">node.conf</a>
+      <a class="pill" href="cyber_download.html?file=docs/station_hardening.pdf">station_hardening.pdf</a>
+    </div>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

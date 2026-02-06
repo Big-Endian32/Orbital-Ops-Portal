@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-page-key="cyber_diag">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Diagnostics • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="cyber_diag">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-7">
+    <h2>Cyber • Ground Node Diagnostics</h2>
+    <p>Run a basic connectivity check (training). Output is simulated.</p>
+
+    <form id="diagForm" style="margin-top:10px">
+      <label for="host">Hostname / IP (legacy field)</label>
+      <input id="host" name="host" placeholder="ops-gw-01" />
+
+      <div class="row">
+        <div>
+          <label for="tool">Tool (SAFE)</label>
+          <select id="tool" name="tool">
+            <option>Ping</option>
+            <option>Traceroute</option>
+            <option>DNS Lookup</option>
+          </select>
+        </div>
+        <div>
+          <label for="ticket">Ticket ID (SAFE)</label>
+          <input id="ticket" name="ticket" placeholder="INC-20418" />
+        </div>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+        <button type="submit">Run</button>
+        <a class="pill" href="cyber_download.html">Go to Downloads</a>
+      </div>
+    </form>
+
+    <div id="diagOut" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card span-5">
+    <h2>Operational context</h2>
+    <p class="small">
+      This module supports quick diagnostics for ground infrastructure. In real systems, diagnostics often invoke OS tools.
+      Your task is to identify which inputs could be dangerous if mishandled.
+    </p>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

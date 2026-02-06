@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-page-key="intel_search">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intel Search • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="intel_search">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-12">
+    <h2>Intel • Threat Bulletin Search</h2>
+    <p>Search training bulletins. Record whether the query appears to be handled safely.</p>
+
+    <form id="intelForm" style="margin-top:10px">
+      <label for="q">Search query</label>
+      <input id="q" name="q" placeholder="e.g., vendor portal" />
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+        <button type="submit">Search</button>
+        <a class="pill" href="intel_render.html">Open Brief Viewer</a>
+      </div>
+    </form>
+
+    <div id="intelOut" style="margin-top:12px"></div>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

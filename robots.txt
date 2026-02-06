@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /staging/
+Disallow: /legacy-admin/
+Disallow: /debug/
+Disallow: /instructor/
+
+Sitemap: /sitemap.xml

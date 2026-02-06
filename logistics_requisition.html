@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-page-key="logistics_requisition">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Logistics Requisition • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="logistics_requisition">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-7">
+    <h2>Logistics • Parts Requisition</h2>
+    <p>Create a requisition for station maintenance. This page is intentionally SAFE (decoy).</p>
+
+    <form id="reqForm" style="margin-top:10px">
+      <div class="row">
+        <div>
+          <label for="pn">Part Number</label>
+          <input id="pn" name="pn" placeholder="12-8841" />
+        </div>
+        <div>
+          <label for="qty">Quantity</label>
+          <input id="qty" name="qty" type="number" min="1" placeholder="1" />
+        </div>
+      </div>
+
+      <label for="shipto">Ship-to Location</label>
+      <input id="shipto" name="shipto" placeholder="GS-12 • Receiving" />
+
+      <label for="just">Justification</label>
+      <textarea id="just" name="just" placeholder="Operational requirement, impact, and timeline."></textarea>
+
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+        <button type="submit">Submit</button>
+        <a class="pill" href="logistics_workorder.html">View Work Orders</a>
+      </div>
+    </form>
+
+    <div id="reqOut" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card span-5">
+    <h2>Why decoys exist</h2>
+    <p class="small">
+      In real apps, most fields are safe. Your job is to find the few that are risky due to context (DB/OS/file/HTML) and weak validation.
+    </p>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-page-key="space_passes">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Passes • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="space_passes">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-12">
+    <h2>Space Ops • Pass Schedule Viewer</h2>
+    <p>View AOS/LOS windows for a ground station. Filter is displayed in a legacy banner preview.</p>
+
+    <form id="passesForm" style="margin-top:10px">
+      <div class="row">
+        <div>
+          <label for="site">Ground Station Code</label>
+          <input id="site" name="site" placeholder="GS-12" />
+        </div>
+        <div>
+          <label for="date">Date (UTC)</label>
+          <input id="date" name="date" type="date" />
+        </div>
+      </div>
+
+      <label for="filter">Filter (legacy banner)</label>
+      <input id="filter" name="filter" placeholder="e.g., ORION" />
+
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+        <button type="submit">Refresh</button>
+        <span class="small">Tip: watch query params in the URL as you change inputs.</span>
+      </div>
+    </form>
+
+    <div id="passesOut"></div>
+
+    <div id="filterLegacyBanner" style="margin-top:12px"></div>
+    <iframe id="filterIframe" class="sandbox" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+
+    <table class="table" style="margin-top:12px" aria-label="Pass schedule">
+      <thead>
+        <tr><th>Asset</th><th>AOS</th><th>LOS</th><th>Band</th><th>Notes</th></tr>
+      </thead>
+      <tbody id="passesTableBody"></tbody>
+    </table>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

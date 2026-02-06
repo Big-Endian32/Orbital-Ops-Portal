@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-page-key="intel_render">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intel Brief Viewer • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="intel_render">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-12">
+    <h2>Intel • Brief Viewer</h2>
+    <p>Render a brief template (training). In real systems, template includes can be risky if user-controlled.</p>
+
+    <form id="renderForm" style="margin-top:10px">
+      <label for="template">Template path</label>
+      <input id="template" name="template" placeholder="briefs/daily-ops.html" />
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+        <button type="submit">Render</button>
+        <span class="small">Tip: remote URLs may be a red flag in include engines.</span>
+      </div>
+    </form>
+
+    <div id="renderOut" style="margin-top:12px"></div>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

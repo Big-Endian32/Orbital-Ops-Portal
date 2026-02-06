@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-page-key="login">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="login">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-6">
+    <h2>Sign in (training)</h2>
+    <p>Static site: this “login” only stores values in your browser (localStorage). No real authentication occurs.</p>
+    <form id="loginForm" autocomplete="off" style="margin-top:10px">
+      <label for="username">Username</label>
+      <input id="username" name="username" placeholder="lt.avery" />
+      <div class="row">
+        <div>
+          <label for="station">Assigned Station</label>
+          <input id="station" name="station" placeholder="GS-12" />
+        </div>
+        <div>
+          <label for="userId">Operator ID</label>
+          <input id="userId" name="userId" placeholder="122" />
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px">
+        <button type="submit">Sign in</button>
+        <a class="pill" href="index.html">Cancel</a>
+      </div>
+    </form>
+    <div id="loginOut" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card span-6">
+    <h2>Instructor note</h2>
+    <p class="small">
+      Students should focus on identifying likely vectors and documenting evidence/artifacts. This portal simulates server behavior and is safe to use in a classroom.
+    </p>
+    <div class="notice" style="margin-top:12px">
+      Tip: If a student breaks their session, clearing site data (DevTools → Application → Local Storage) resets the portal.
+    </div>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>

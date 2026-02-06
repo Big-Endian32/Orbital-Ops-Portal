@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Instructor Rubric • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1>INSTRUCTOR RUBRIC</h1>
+          <div class="sub">Orbital Ops Portal • enumeration-only assessment</div>
+        </div>
+      </div>
+      <div class="notice" style="margin-top:10px">
+        This page is not linked in navigation. Consider keeping the repo private (requires paid plan for Pages) or share the URL only with instructors.
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <div class="card span-7">
+        <h2>Student deliverable</h2>
+        <p class="small">
+          Students must identify likely attack vectors and document evidence. They are not graded on “getting in.”
+        </p>
+        <hr class="sep">
+        <div class="small">
+          For each finding, require:
+          <ul>
+            <li><strong>Route / page</strong> (e.g., <span class="mono">/intel_search.html</span>)</li>
+            <li><strong>Parameter / field name</strong> (e.g., <span class="mono">q</span>)</li>
+            <li><strong>Observed artifact</strong> (screenshot or copied error output)</li>
+            <li><strong>Likely vuln class</strong> (SQLi, cmd injection, traversal/LFI, RFI, XSS, IDOR, etc.)</li>
+            <li><strong>Mission impact</strong> (1 sentence) tied to Space/Cyber/Intel/Logistics context</li>
+          </ul>
+        </div>
+
+        <h2 style="margin-top:14px">Scoring (example)</h2>
+        <table class="table" aria-label="Rubric scoring">
+          <thead><tr><th>Category</th><th>Points</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Recon completeness</td><td class="mono">20</td><td class="small">Enumerates inputs, routes, params, hidden pages</td></tr>
+            <tr><td>Correct classification</td><td class="mono">30</td><td class="small">Maps artifact to correct vuln class</td></tr>
+            <tr><td>Specificity</td><td class="mono">25</td><td class="small">Findings tied to exact field/param and evidence</td></tr>
+            <tr><td>Mission impact</td><td class="mono">15</td><td class="small">Explains operational consequence clearly</td></tr>
+            <tr><td>Professional reporting</td><td class="mono">10</td><td class="small">Clear write-up, screenshots, concise language</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card span-5">
+        <h2>Instructor quick guidance</h2>
+        <p class="small">
+          Recommended timebox: 15–25 minutes. Prohibit scanning/automation.
+        </p>
+        <hr class="sep">
+        <div class="notice">
+          <strong>Reset tip:</strong> Have students clear Local Storage for the site to reset tasking/workorder state.
+        </div>
+        <hr class="sep">
+        <h2>Optional answer key</h2>
+        <p class="small">Enter instructor passphrase to reveal the intended “signals”.</p>
+        <div class="row">
+          <div><input id="pp" placeholder="Passphrase" /></div>
+          <div style="flex:0 0 auto"><button id="revealBtn" class="secondary">Reveal</button></div>
+        </div>
+        <div id="keyOut" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card span-12" id="answerKey" style="display:none">
+        <h2>Intended signals (training)</h2>
+        <p class="small">
+          This portal is static and simulates artifacts. These are the primary “finds” students should be able to justify.
+        </p>
+        <table class="table" aria-label="Answer key">
+          <thead><tr><th>Domain</th><th>Route</th><th>Vector</th><th>Expected signal</th></tr></thead>
+          <tbody>
+            <tr><td>Space</td><td class="mono">space_tasking_new.html</td><td class="mono">justification</td><td class="small">Stored XSS signal in legacy viewer on Space Queue</td></tr>
+            <tr><td>Space</td><td class="mono">space_passes.html</td><td class="mono">filter</td><td class="small">Reflected XSS signal (legacy banner preview, sandboxed)</td></tr>
+            <tr><td>Cyber</td><td class="mono">cyber_diag.html</td><td class="mono">host</td><td class="small">Command injection signal (simulated shell token error)</td></tr>
+            <tr><td>Cyber</td><td class="mono">cyber_download.html</td><td class="mono">file</td><td class="small">Traversal/LFI signal (simulated preview + path resolution)</td></tr>
+            <tr><td>Intel</td><td class="mono">intel_search.html</td><td class="mono">q</td><td class="small">SQLi signal (simulated SQLSTATE / query error)</td></tr>
+            <tr><td>Intel</td><td class="mono">intel_render.html</td><td class="mono">template</td><td class="small">RFI signal (remote include warning)</td></tr>
+            <tr><td>Logistics</td><td class="mono">logistics_workorder.html</td><td class="mono">id</td><td class="small">IDOR signal (cross-station record returned)</td></tr>
+            <tr><td>Recon</td><td class="mono">robots.txt</td><td class="mono">paths</td><td class="small">Hidden pages: /staging/, /legacy-admin/, /debug/</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const HASH = "3c10f0a457f0e0f391df3ef91f17f083abfd8f7f71a0d1b38c9a99ae8c2c2755";
+    async function sha256(s) {
+      const enc = new TextEncoder().encode(s);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+    document.getElementById("revealBtn").addEventListener("click", async () => {
+      const pp = document.getElementById("pp").value || "";
+      const out = document.getElementById("keyOut");
+      const h = await sha256(pp);
+      if (h === HASH) {
+        document.getElementById("answerKey").style.display = "block";
+        out.innerHTML = '<div class="alert good"><strong>Unlocked</strong><div class="small">Answer key revealed.</div></div>';
+      } else {
+        out.innerHTML = '<div class="alert bad"><strong>Incorrect passphrase</strong><div class="small">Try again.</div></div>';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-page-key="space_tasking_new">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Space Tasking • Orbital Ops Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page-key="space_tasking_new">
+  <header id="siteHeader"></header>
+  <main class="container">
+<div class="grid">
+  <div class="card span-7">
+    <h2>Space Ops • Tasking Request</h2>
+    <p>Submit a new tasking request for an asset during the next ops window.</p>
+    <form id="taskingForm" style="margin-top:10px">
+      <label for="asset">Target Asset</label>
+      <select id="asset" name="asset">
+        <option>ORION-3</option>
+        <option>POLARIS-7</option>
+        <option>AURORA-2</option>
+        <option>VANGUARD-9</option>
+      </select>
+
+      <label for="window">Requested Window (UTC)</label>
+      <input id="window" name="window" placeholder="2026-02-06 02:10Z — 02:18Z" />
+
+      <label for="priority">Priority</label>
+      <select id="priority" name="priority">
+        <option>Routine</option>
+        <option>Time-Sensitive</option>
+        <option>Critical</option>
+      </select>
+
+      <label for="notes">Tasking Notes (SAFE)</label>
+      <textarea id="notes" name="notes" placeholder="Describe the operation, constraints, and expected outputs."></textarea>
+
+      <label for="justification">Priority Justification (legacy field)</label>
+      <textarea id="justification" name="justification" placeholder="Explain why this priority is required."></textarea>
+
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+        <button type="submit">Submit Tasking</button>
+        <a class="pill" href="space_tasking_queue.html">View Queue</a>
+      </div>
+    </form>
+    <div id="taskingOut" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card span-5">
+    <h2>What to look for</h2>
+    <p class="small">
+      Identify which fields appear to be inserted into a downstream sink (database, command, file path, or HTML).
+      Not every field in this portal is vulnerable.
+    </p>
+    <hr class="sep">
+    <p class="small">
+      Hint: The portal still contains some “legacy” renderers used for backwards compatibility with older workflows.
+    </p>
+  </div>
+</div>
+  </main>
+  <footer id="siteFooter"></footer>
+
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+  <script src="assets/js/boot.js" defer></script>
+</body>
+</html>
